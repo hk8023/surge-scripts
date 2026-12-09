@@ -1,6 +1,9 @@
 #!name=Boss 工具箱
 #!desc=联通抓Cookie+签到 / WeTalk / PingMe / WPS 签到 / BoxJS / 沃达丰 ePDG 映射。脚本托管在自己的 GitHub 仓库 hk8023/surge-scripts。
 
+[Rule]
+IP-CIDR,139.7.117.168/29,Frankfurt-v2
+
 [Script]
 UnicomCapture = type=http-request, pattern=^https?://m(?:xx)?\.client\.10010\.com/, script-path=https://raw.githubusercontent.com/hk8023/surge-scripts/main/unicom_cookie_capture.js
 UnicomSigninCapture = type=http-request, pattern=^https?://activity\.10010\.com/, script-path=https://raw.githubusercontent.com/hk8023/surge-scripts/main/unicom_signin.js
