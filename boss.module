@@ -1,0 +1,20 @@
+#!name=Boss 工具箱
+#!desc=联通抓Cookie+签到 / WeTalk / PingMe / WPS 签到 / BoxJS / 沃达丰 ePDG 映射。脚本托管在自己的 GitHub 仓库 hk8023/surge-scripts。
+
+[Script]
+UnicomCapture = type=http-request, pattern=^https?://m(?:xx)?\.client\.10010\.com/, script-path=https://raw.githubusercontent.com/hk8023/surge-scripts/main/unicom_cookie_capture.js
+UnicomSigninCapture = type=http-request, pattern=^https?://activity\.10010\.com/, script-path=https://raw.githubusercontent.com/hk8023/surge-scripts/main/unicom_signin.js
+UnicomSignin = type=cron, cronexp="30 8 * * *", script-path=https://raw.githubusercontent.com/hk8023/surge-scripts/main/unicom_signin.js, timeout=60
+WeTalkCapture = type=http-request, pattern=^https://api\.wetalkapp\.com/app/(?:queryBalanceAndBonus|checkIn|videoBonus), script-path=https://raw.githubusercontent.com/hk8023/surge-scripts/main/WeTalk.js
+WeTalkSignin = type=cron, cronexp="20 */4 * * *", script-path=https://raw.githubusercontent.com/hk8023/surge-scripts/main/WeTalk.js, timeout=120
+PingMeCapture = type=http-request, pattern=^https://api\.pingmeapp\.net/app/queryBalanceAndBonus, script-path=https://raw.githubusercontent.com/hk8023/surge-scripts/main/PingMe.js
+PingMeSignin = type=cron, cronexp="20 */4 * * *", script-path=https://raw.githubusercontent.com/hk8023/surge-scripts/main/PingMe.js, timeout=120
+WPSCapture = type=http-request, pattern=^https://personal-act\.wps\.cn/activity-rubik/activity/page_info, script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.cookie.js
+WPSSignin = type=cron, cronexp="0 10 * * *", script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.js, timeout=120
+BoxJs = type=http-request, pattern=^https?://boxjs\.com/, script-path=https://raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js
+
+[MITM]
+hostname = %APPEND% m.client.10010.com, mxx.client.10010.com, activity.10010.com, api.wetalkapp.com, api.pingmeapp.net, personal-act.wps.cn, boxjs.com, boxjs.net, *.boxjs.com, *.boxjs.net
+
+[Host]
+epdg.epc.mnc002.mcc262.pub.3gppnetwork.org = 139.7.117.170
