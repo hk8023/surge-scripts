@@ -1,0 +1,91 @@
+#!name=App广告拦截
+#!desc=由 chxm1023 的圈X AppAd.conf 转换（快照转换版，源更新不自动跟随）
+
+[URL Rewrite]
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.(alibaba\.advertisementservice\.getadv|alimama\.etao\.config\.query\/.+?etao_advertise|alimusic\.common\.mobileservice\.startinit|etao\.noah\.query\/.+tao_splash|film\.mtopadvertiseapi\.queryadvertise|o2o\.ad\.gateway\.get|taobao\.idle\.home\.welcome|trip\.activity\.querytmsresources) - reject-dict
+^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.(cainiao\.adx\.flyad\.getad|taobao\.(volvo\.secondfloor\.getconfig|wireless\.home\.newface\.awesome\.get)) - reject-dict
+^https?:\/\/ms\.jr\.jd\.com\/gw\/generic\/aladdin\/newna\/m\/getLoadingPicture - reject-200
+^https?:\/\/.*\.cibnabg\.com\/api\/advertise - reject
+^https?:\/\/(apif|ellq)\.(ttassfgz|glasneh)\.com\/api\/index\/ad - reject
+^https?:\/\/.*\.gpxmf\.cn\/api\/v\d\/advert\/config - reject
+^https?:\/\/(api|sdapi|apinew|gzapi|jk)\..+\.com\/App\/([Aa]d\/(barsIndexAdInfo|splashInfo|vajraInfo|config|activityInfo|skitAdInfo)|IndexList\/homeFloatAd|Resource\/CommentAd) - reject-dict
+^https?:\/\/pics\.xhsdns\.cn\/(upload\/(adv|topic)|api\/task\/taskList) - reject-200
+^https?:\/\/.*\/(?:xyz|myk|mtq|peiqi|pqys|aifan|xnm|tegou|xgapp|llq|dsx|xsz)\.php\/.*\/(top_notice|version) - reject-200
+^https:\/\/api\.juliangcili\.com\/api\/adver\/space\/waterFall\/list - reject-dict
+http:\/\/sv\.adintl\.cn - reject
+^https?:\/\/pipi\.4kya\.com\/xgapp\.php\/v\d\/advert\.position\.(?!2) - reject
+^https?:\/\/image\.cdn\.zxrtb\.com - reject-200
+^https:\/\/.*\.speedtest\.cn\/(images|api\/.+\/showpic\/position) - reject-200
+^https?:\/\/.*\.tradplusad\.com - reject
+^https:\/\/(?:adim|images|t-dsp)\.pinduoduo\.com\/(?:.*\/toutiao|mrk\/.*|marketing_api|dspcb\/i\/mrk_union) - reject-dict
+^https:\/\/video-dsp\.pddpic\.com\/market-dsp-video - reject-dict
+^https?:\/\/[-\w]*\.pangolin-sdk-toutiao[-\w]*\.com\/.*(service|api|ad|sdk|batch|config).* - reject
+^https?:\/\/gromore\.pangolin-sdk-toutiao[-\w]*\.com\/.* - reject
+^https?:\/\/api-access\.pangolin-sdk-toutiao[-\w]*\.com\/.* - reject
+^https?:\/\/log-api\.pangolin-sdk-toutiao[-\w]*\.com\/.* - reject
+^https?:\/\/.*\.pglstatp-toutiao\.com\/.* - reject
+^https?:\/\/.*\.pangolin-sdk-toutiao[-\w]*\.com\/.*\.(jpg|png|gif|webp|mp4|json).* - reject
+^https?:\/\/toblog\.ctobsnssdk\.com\/.* - reject
+^https?:\/\/.*\/commercial\/track - reject
+^https?:\/\/.*\.bytescm\.com\/obj\/static\/ad - reject
+^https?:\/\/.*\.bytegoofy\.com\/goofy\/fe\/ies\/bridge.* - reject
+^https?:\/\/(.*\.gdt\.qq\.com\/(gdt_mview.*|server_bidding)|adsmind\.gdtimg\.com\/ads_svp_video.*|pgdt\.gtimg\.cn) - reject-200
+^https?:\/\/vpic\.cms\.qq\.com\/nj_vpic - reject
+^https?:\/\/us\.l\.qq\.com\/exapp.* - reject
+^https?:\/\/sdk\.e\.qq\.com - reject
+^https?:\/\/ad\.qq\.com - reject
+^https?:\/\/qzs\.gdtimg\.com\/union - reject
+^https?:\/\/snowflake\.qq\.com\/ola - reject
+^https?:\/\/.*\.cpatrk\.net - reject
+^https?:\/\/ads\.twitter\.com - reject
+^https?:\/\/.*\.g\.doubleclick(?:-cn)?\.net\/gampad\/ads - reject-dict
+^https?:\/\/pagead2\.googlesyndication\.com - reject
+^https?:\/\/adservice\.google\.com - reject
+^https?:\/\/ib\.adnxs\.com - reject
+^https?:\/\/as\.yahoo\.com - reject
+^https?:\/\/ssl\.googlesyndication\.com - reject
+^https?:\/\/open\.e\.kuaishou\.com\/rest - reject-200
+^https?:\/\/analytics\.oceanengine\.com\/sdk\/app - reject-dict
+^https?:\/\/adx-bj\.anythinktech\.com\/bid - reject-dict
+^https?:\/\/api\.anythinktech\.com - reject-dict
+^https?:\/\/.*\.sigmob\.cn - reject
+^https?:\/\/adx-os\.bridgeoos\.com - reject
+^https?:\/\/adv-api\.shenshiads\.com\/adv - reject-dict
+^https?:\/\/adx-strategy-api-[^/]+\.statisticslinks\.com - reject
+^https?:\/\/appconf\.mail\.163\.com\/(mailmaster\/(api\/http\/urlConfig|getRegConfig)\.do|mailoperating\/mailmaster\/api\/operator\/get) - reject-dict
+^https?:\/\/dashi\.163\.com\/task-center-api\/fapi\/task\/list$ - reject-dict
+^https?:\/\/gateway\.kugou\.com\/(youth\/v\d\/(ad\/play_status.+|start_img\/get_set|ab\/tmeab.+)|ads.+) - reject-dict
+^https?:\/\/adsfileretry\.service\.kugou\.com - reject-dict
+^https?:\/\/quanguo\.mygolbs\.com:8081 - reject
+^https?:\/\/remind\.mygolbs\.com\/remind-off\/query\/.+ - reject
+^https?:\/\/(cpu-openapi|mobads)\.baidu\.com\/(api\/.+\/data\/list|ads|cpro) - reject
+^https?:\/\/bid\.adview\.cn\/agent\/getAd - reject
+^https?:\/\/api\.douban\.com\/.+\/.*ads - reject-200
+^https?:\/\/mime\.baidu\.com\/v\d\/(activity\/advertisement|start_screen_ads\/list) - reject-dict
+^https?:\/\/bgg\.baidu\.com\/bgg\/produce - reject-dict
+^https?:\/\/app-statistics\.edifier\.com\/api\/v1\/app_marquee_statistics - reject-dict
+^https?:\/\/admin-app\.edifier\.com - reject-dict
+^https?:\/\/.*\.enmonster\.com\/apa\/(advert\/demand\/home\/poster|index\/advert\/skin) - reject-dict
+^https:\/\/mp\.weixin\.qq\.com\/mp\/relatedsearchword - reject-dict
+
+[Script]
+ads-appadR1 = type=http-response, pattern=^https?:\/\/api\..*\.jd\.com\/(client\.action\?functionId=lite_advertising|.+\/service\/getLoadingLinks), script-path=https://raw.githubusercontent.com/chxm1023/Advertising/main/jhad.js, requires-body=true
+ads-appadR2 = type=http-response, pattern=http:\/\/app\.dsx\.ac\/ndsx\.php\/v\d\/logs, script-path=https://raw.githubusercontent.com/chxm1023/Advertising/main/Admodule.js, requires-body=true
+ads-appadR3 = type=http-response, pattern=^https?:\/\/.*\.gpxmf\.cn\/api\/v\d\/(movie|post), script-path=https://raw.githubusercontent.com/chxm1023/Advertising/main/Admodule.js, requires-body=true
+ads-appadR4 = type=http-response, pattern=^https?:\/\/.*\/(?:xyz|myk|mtq|peiqi|pqys|aifan|xnm|tegou|xgapp|llq|dsx|xsz)\.php\/.*\/(top_notice|version|app_config), script-path=https://raw.githubusercontent.com/chxm1023/Advertising/main/Admodule.js, requires-body=true
+ads-appadR5 = type=http-response, pattern=^https?:\/\/.*\/api\/v\d\/config\/getConfigList, script-path=https://raw.githubusercontent.com/chxm1023/Advertising/main/Admodule.js, requires-body=true
+ads-appadR6 = type=http-response, pattern=^https?:\/\/www\.duankamv\.site\/api\/DKswitch, script-path=https://raw.githubusercontent.com/chxm1023/Advertising/main/Admodule.js, requires-body=true
+ads-appadR7 = type=http-response, pattern=^https?:\/\/apple\.tongchengfabu\.com\/video, script-path=https://raw.githubusercontent.com/chxm1023/Advertising/main/Admodule.js, requires-body=true
+ads-appadR8 = type=http-response, pattern=^https:\/\/api\.coolapk\.com\/v\d\/feed\/detail.*, script-path=https://raw.githubusercontent.com/chxm1023/Advertising/main/KA.js, requires-body=true
+ads-appadR9 = type=http-response, pattern=^https?:\/\/(qadx.*\.qinlinad|mall-dsp.*\.qinlinkeji)\.com, script-path=https://raw.githubusercontent.com/chxm1023/Advertising/main/xcx/qlkm.js, requires-body=true
+ads-appadR10 = type=http-response, pattern=^https?:\/\/analysis\.20kaka\.cn\/api\/wechat, script-path=https://raw.githubusercontent.com/chxm1023/Rewrite/main/xcx/hmqsy.js, requires-body=true
+ads-appadR11 = type=http-response, pattern=^https?:\/\/q12\.tuanyougou\.com, script-path=https://raw.githubusercontent.com/chxm1023/Rewrite/main/xcx/hmqsy.js, requires-body=true
+ads-appadR12 = type=http-response, pattern=^https?:\/\/www\.i3zh\.com, script-path=https://raw.githubusercontent.com/chxm1023/Advertising/main/xcx/slhh.js, requires-body=true
+ads-appadR13 = type=http-response, pattern=^https?:\/\/.*\.sharedaka\.com, script-path=https://raw.githubusercontent.com/chxm1023/Rewrite/main/xcx/xiaodaka.js, requires-body=true
+ads-appadR14 = type=http-response, pattern=^https?:\/\/comic\.321mh\.com, script-path=https://raw.githubusercontent.com/chxm1023/Rewrite/main/xcx/donghuatai.js, requires-body=true
+ads-appadR15 = type=http-response, pattern=^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad, script-path=https://raw.githubusercontent.com/chxm1023/Advertising/main/wxgzhad.js, requires-body=true
+ads-appadR16 = type=http-response, pattern=^https?:\/\/lysl2020.com/wp-json/wp/v2/posts, script-path=https://raw.githubusercontent.com/chxm1023/Advertising/main/Admodule.js, requires-body=true
+ads-appadR17 = type=http-response, pattern=^https?:\/\/.*\.(hseon|hhios|ppkok|jiejing|trollstore|mrlin|xuxuyuan)\.(cn|com|store|xin|vip|top)\/api, script-path=https://raw.githubusercontent.com/chxm1023/Advertising/main/Admodule.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% *.m.taobao.com, ms.jr.jd.com, api.*.jd.com, *.cibnabg.com, apif.ttassfgz.com, ellq.glasneh.com, *.gpxmf.cn, sdapi.u4gdp3.com, sdapi.s3432pr.com, apinew.8hpt2duq.com, api.mxtxqe.com, api.sef5w7.com, api.8b42w67.com, api.4pmyvfz.com, api.1000gxf.com, api.ainitpz.com, api.5fcgcnn.com, api.hpdgjnf.com, api.wyw68fg.com, api.hpfcqfh.com, api.dzjxekd.com, api.qxutcee.com, api.fkkejucm.com, api.sh75d6qk.com, api.gq89em.com, api.chgjaq4.com, api.cbvbqtz.com, api.gdj2a3qy.com, api.7gmsut2m.com, api.4hnovel.com, gzapi.*.com, jk.*.com, pics.xhsdns.cn, llqtv.com, www.duankamv.site, apple.tongchengfabu.com, api.juliangcili.com, api.coolapk.com, pipi.4kya.com, image.cdn.zxrtb.com, *.speedtest.cn, *.tradplusad.com, adim.pinduoduo.com, images.pinduoduo.com, t-dsp.pinduoduo.com, video-dsp.pddpic.com, *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao-*.com, *.pglstatp-toutiao.com, *.ctobsnssdk.com, *.gromore.com, *.bytescm.com, *.bytegoofy.com, *.gdt.qq.com, adsmind.gdtimg.com, pgdt.gtimg.cn, vpic.cms.qq.com, us.l.qq.com, sdk.e.qq.com, ad.qq.com, qzs.gdtimg.com, snowflake.qq.com, *.cpatrk.net, ads.twitter.com, *.g.doubleclick-cn.net, *.g.doubleclick.net, securepubads.g.doubleclick.net,  pagead2.googlesyndication.com, adservice.google.com, ib.adnxs.com, as.yahoo.com, ssl.googlesyndication.com, open.e.kuaishou.com, analytics.oceanengine.com, adx-bj.anythinktech.com, api.anythinktech.com, adx-os.bridgeoos.com, adv-api.shenshiads.com, adx-strategy-api-*.statisticslinks.com, *.sigmob.cn, appconf.mail.163.com, dashi.163.com, adsfileretry.service.kugou.com, gateway.kugou.com, *.mygolbs.com, cpu-openapi.baidu.com, mobads.baidu.com, bid.adview.cn, api.douban.com, mime.baidu.com, bgg.baidu.com, app-statistics.edifier.com, admin-app.edifier.com, qadx*.qinlinad.com, mall-dsp*.qinlinkeji.com, analysis.20kaka.cn, q12.tuanyougou.com, www.i3zh.com, *.sharedaka.com, comic.321mh.com, *.enmonster.com, mp.weixin.qq.com, lysl2020.com, *.hseon.cn, *.hhios.cn, *.ppkok.com, *.jiejing.store, *.trollstore.*, iostj.mrlin.vip, xcx.xuxuyuan.top
